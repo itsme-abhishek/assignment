@@ -1,0 +1,5 @@
+bucket         = "replace-with-globally-unique-tf-state-bucket"
+key            = "xplor-exercise/terraform.tfstate"
+region         = "ap-south-1"
+dynamodb_table = "terraform-state-locks"
+encrypt        = true

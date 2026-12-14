@@ -1,0 +1,62 @@
+aws_region         = "ap-south-1"
+account_a_profile  = "account-a"
+account_b_profile  = "account-b"
+
+# Replace each AMI with a valid, region-specific AMI ID.
+# Replace key_name values with existing EC2 key pairs in the target region.
+ec2_instances = {
+  web-dev = {
+    ami_id          = "ami-0123456789abcdef0"
+    instance_type   = "t3.micro"
+    key_name        = "web-dev-key"
+    volume_type     = "gp3"
+    volume_size     = 20
+    environment     = "dev"
+    owner           = "platform"
+  }
+  api-test = {
+    ami_id          = "ami-0123456789abcdef0"
+    instance_type   = "t3.small"
+    key_name        = "api-test-key"
+    volume_type     = "gp2"
+    volume_size     = 30
+    environment     = "test"
+    owner           = "platform"
+  }
+  worker-stage = {
+    ami_id          = "ami-0123456789abcdef0"
+    instance_type   = "t3.medium"
+    key_name        = "worker-stage-key"
+    volume_type     = "io1"
+    volume_size     = 40
+    volume_iops     = 1000
+    environment     = "stage"
+    owner           = "data-platform"
+  }
+  batch-prod = {
+    ami_id          = "ami-0123456789abcdef0"
+    instance_type   = "m6i.large"
+    key_name        = "batch-prod-key"
+    volume_type     = "gp3"
+    volume_size     = 80
+    environment     = "prod"
+    owner           = "payments"
+    prevent_destroy = true
+  }
+  monitoring-prod = {
+    ami_id          = "ami-0123456789abcdef0"
+    instance_type   = "t3.large"
+    key_name        = "monitoring-prod-key"
+    volume_type     = "gp3"
+    volume_size     = 50
+    environment     = "prod"
+    owner           = "platform"
+  }
+}
+
+ci_ecr_repository_arn       = "arn:aws:ecr:ap-south-1:000000000000:repository/payment-api"
+ci_ecs_service_arn          = "arn:aws:ecs:ap-south-1:000000000000:service/payment-cluster/payment-api"
+ci_task_execution_role_arn = "arn:aws:iam::000000000000:role/payment-task-execution"
+ci_task_role_arn           = "arn:aws:iam::000000000000:role/payment-task"
+ci_artifact_bucket          = "replace-with-ci-artifact-bucket"
+rolec_bucket_name           = "replace-with-rolec-bucket"
